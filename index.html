@@ -1,0 +1,784 @@
+<!doctype html><html lang="ur" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Size App</title>
+<style>
+body{margin:0;background:#f3f5f7;color:#17212b;font-family:Arial,sans-serif}header{background:#17212b;color:#fff;padding:10px 14px;font-size:21px;font-weight:bold;display:flex;align-items:center;gap:8px}#brandLogoWrap{width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 56px;border-radius:10px;overflow:hidden;background:transparent}#brandLogoWrap img{width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important;object-fit:contain!important;margin:0!important;padding:2px!important;border-radius:8px!important;background:#fff!important;box-sizing:border-box}
+main{max-width:980px;margin:15px auto;padding:0 13px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:13px;box-shadow:0 2px 9px #0001}
+h2{margin:0 0 13px;font-size:19px}h3{font-size:16px;margin:16px 0 8px}input,textarea,button{font:inherit}input,textarea{width:100%;padding:10px;border:1px solid #ccd4da;border-radius:9px}
+textarea{min-height:80px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{padding:11px;border:1px solid #ccd4da;background:#fafbfc;border-radius:9px;font-weight:bold}.item.active{background:#17212b;color:#fff}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.check{border:1px solid #d6dce1;border-radius:9px;padding:8px}.check input{width:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:11px 16px;cursor:pointer}.primary{background:#16794a;color:#fff}.secondary{background:#e8edf1}
+.screen{display:none}.screen.active{display:block}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:13px}.nav button{font-weight:bold}.nav .on{background:#17212b;color:#fff}
+.result{border:1px solid #d8dee3;border-radius:9px;padding:10px;margin:7px 0;cursor:pointer}.badge{display:inline-block;background:#e9eef2;border-radius:99px;padding:4px 8px;margin:2px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.thumb{height:100px;border:1px dashed #bbc5cc;border-radius:8px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.status{margin-top:9px;padding:10px;background:#eef5f0;border-radius:9px;font-weight:bold}
+@media(max-width:650px){.grid,.items,.checks{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+.size-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.size-tools button{min-width:145px}.size-row{background:#f7faf9;border:1px solid #dfe9e5;border-radius:12px;padding:12px;margin:8px 0}.size-row .meta{line-height:1.7}.size-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.size-actions button{font-size:14px;padding:9px 12px}.size-list-card{margin-top:12px}.muted{color:#667085}.danger{background:#b42318!important;color:#fff!important}.print-only{display:none}.print-sheet{display:none}.print-sheet .top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.print-sheet .lines{height:130px;border:1px solid #222;margin-top:8px}.print-sheet .footer{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.size-detail{margin-top:10px}.size-detail table{width:100%;border-collapse:collapse}.size-detail th,.size-detail td{border:1px solid #bbb;padding:6px;text-align:right}@media print{body>*{display:none!important}.print-sheet{display:block!important;padding:20px;font-family:Arial,sans-serif;direction:rtl}.print-sheet h1,.print-sheet h2{text-align:center}.print-sheet table{width:100%;border-collapse:collapse;margin:10px 0}.print-sheet th,.print-sheet td{border:1px solid #333;padding:6px;text-align:right}.print-sheet .head{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:8px}.print-sheet .item{margin-top:18px}}
+
+.option-detail-link{cursor:pointer;display:inline-block;margin-right:6px;padding:5px 8px;border-radius:7px;background:#f3f4f6;border:1px solid #d1d5db}
+#optionDetailModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:center;justify-content:center;padding:16px}
+#optionDetailModal .modal-card{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#optionDetailText{width:100%;min-height:180px;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:9px}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#17212b"></head><body>
+<header id="appHeader"><span id="brandLogoWrap"></span><span id="brandNameDisplay"></span> 🔒</header><main>
+<div class="nav">
+<button id="n1" class="on" onclick="show('home')">🏠 Home</button>
+<button id="n2" onclick="show('customer')">＋ نیا کسٹمر</button>
+<button id="n3" onclick="show('searchScreen')">🔍 تلاش / ریکارڈ</button>
+<button id="n4" onclick="show('invoiceScreen')">🧾 انوائس</button><button id="n5" onclick="show('backupScreen')">💾 Backup</button><button id="n6" onclick="show('settingsScreen')">⚙️ Settings</button>
+</div>
+
+<section id="home" class="screen active">
+<div class="card"><h2 id="dashboardTitle">Dashboard</h2>
+<div class="actions"><button class="primary" onclick="show('customer')">＋ نیا کسٹمر</button><button class="secondary" onclick="show('searchScreen')">🔍 کسٹمر تلاش کریں</button></div></div>
+<div class="card"><h2>📊 آج کے آرڈرز</h2><span class="badge">زیرِ سلائی: 12</span><span class="badge">تیار شدہ: 5</span><span class="badge">ڈیلیوری: 3</span></div>
+<div class="card"><h2>🔒 Phase 3 Status</h2>Master Form + Search + Previous Sizes + Scan + Images + Offline Save ایک ہی پروٹوٹائپ میں مربوط ہیں۔</div>
+</section>
+
+<section id="customer" class="screen">
+<section class="card"><h2>Customer Registration</h2><div class="grid">
+<div><label>Customer Name</label><input id="name"></div><div><label>Customer Number</label><input id="number"></div>
+<div><label>Register No.</label><input id="register"></div><div><label>Serial No.</label><input id="serial"></div>
+<div><label>Booking Date</label><input id="booking" type="date"></div><div><label>Return Date</label><input id="returnDate" type="date"></div></div>
+<label>Customer Notes</label><textarea id="notes"></textarea></section>
+<section class="card"><h2>Items 1–9 — ایک سے زیادہ منتخب کریں</h2><div id="items" class="items"></div></section>
+<div id="details"></div>
+<section class="card"><h2>📸 Customer Images</h2><input id="imageFiles" type="file" accept="image/*" multiple><button class="secondary" onclick="addImages()">+ Add Image</button><div id="gallery" class="gallery"></div></section>
+<section class="card"><h2>📷 Scan Form</h2><input id="scanFile" type="file" accept="image/*" capture="environment"><button class="secondary" onclick="prepareScan()">Scan / Add Scan</button><div id="scanPreview"></div></section>
+<section class="card"><div class="actions"><button type="button" class="secondary" onclick="printBlankSimpleForm()">🖨️ Form Print — سادہ فارم</button> <button class="primary" onclick="saveRecord()">SAVE CUSTOMER</button></div><div id="saveStatus" class="status"></div></section>
+</section>
+
+<section id="searchScreen" class="screen">
+<section class="card"><h2>🔍 Customer Search</h2><input id="search" placeholder="Name / Mobile / Register No. / Serial No." oninput="searchRecords()"><div class="size-tools"><button type="button" onclick="showCustomerSizeList()">📚 Customer Size List</button><button type="button" onclick="showAllCustomers()">👥 Customer List / History</button></div><div id="results"></div></section>
+<section class="card"><h2>📜 Previous Sizes / Size History</h2><div id="selected">Customer منتخب کریں۔</div><div id="previous"></div><div id="customerSizeList" class="size-list-card"></div></section>
+<section class="card"><h2>☁️ Backup & Sync</h2><div>Local Record: <span class="badge">✓ Saved</span></div><div>Cloud Backup: <span id="cloud" class="badge">Not connected</span></div><p>Last Sync: <span id="lastSync">—</span></p><button class="primary" onclick="syncNow()">Sync Now</button><div id="syncStatus" class="status">Offline-first storage فعال ہے۔</div></section>
+</section>
+
+<section id="settingsScreen" class="screen">
+<section class="card">
+<h2>🎨 نام، لوگو اور کلر</h2>
+<div class="grid">
+  <div><label>Shop / Brand Name</label><input id="brandName" placeholder="اپنا نام لکھیں"></div>
+  <div><label>Header Color</label><input id="brandColor" type="color" value="#17212b" style="height:44px;padding:4px"></div>
+</div>
+<div style="margin-top:10px">
+  <label>Logo</label>
+  <input id="brandLogoFile" type="file" accept="image/*">
+  <div id="brandLogoPreview" style="margin-top:8px"></div>
+</div>
+<div class="actions" style="margin-top:10px">
+  <button type="button" class="primary" onclick="saveBrandSettings()">💾 محفوظ کریں</button>
+  <button type="button" class="secondary" onclick="clearBrandLogo()">🗑️ Logo ہٹائیں</button>
+</div>
+<div id="brandStatus" class="status">نام، لوگو اور کلر اپنی مرضی سے تبدیل کر سکتے ہیں۔</div>
+</section>
+</section>
+
+<section id="invoiceScreen" class="screen">
+<section class="card"><h2>🧾 Invoice Record</h2>
+<div class="grid">
+<div><label>Family / سربراہ کا نام</label><input id="invFamily" placeholder="فیملی / سربراہ"></div>
+<div><label>📱 Mobile Number</label><input id="invMobile" placeholder="موبائل نمبر" inputmode="tel"></div>
+<div><label>Person Name</label><input id="invCustomer" placeholder="شخص کا نام"></div>
+<div><label>🔢 Order Number</label><input id="invNo" placeholder="مثلاً 000125"></div>
+<div><label>Invoice Number</label><input id="invInvoiceNo" placeholder="اختیاری"></div>
+</div>
+<div class="actions" style="margin-top:10px">
+<button class="secondary" onclick="loadLastCustomerToInvoice()">Last Customer لائیں</button>
+<button class="primary" onclick="addCustomerOrderItemsToInvoice()">📋 آرڈر کے تمام Items شامل کریں</button>
+<button class="secondary" onclick="newInvoice()">نیا Invoice</button>
+<button class="secondary" onclick="showInvoiceHistory()">محفوظ Invoice History</button>
+</div>
+</section>
+<section class="card"><h2>👥 Family / Person / Order</h2>
+<p>Family ایک ہو سکتی ہے، لیکن ہر شخص کا اپنا نام اور اپنا Order Number ہوگا۔</p>
+<div id="invoiceMembers"></div>
+<button class="secondary" onclick="addInvoiceMember()">＋ Family Member / Order شامل کریں</button>
+</section>
+<section class="card"><h2>📋 Items</h2><div class="grid">
+<div><label>Item منتخب کریں</label><div id="invoiceItemButtons" class="items"></div><input type="hidden" id="invItem">
+<div id="otherItemWrap" style="display:none;margin-top:10px"><label>➕ اختیاری Item کا نام</label><input id="invOtherItem" placeholder="اپنی مرضی کا Item لکھیں"></div></div>
+<div><label>Quantity</label><input id="invQty" type="number" min="1" value="1"></div>
+<div><label>Original Rate</label><input id="invRate" type="number" min="0" value="0"></div>
+<div><label>Discount</label><select id="invDiscount"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select></div>
+</div><button class="primary" onclick="addInvoiceItem()">＋ Invoice میں شامل کریں</button>
+<div id="invoiceLines" style="margin-top:12px"></div>
+</section>
+<section class="card"><h2>💰 Payment</h2><div class="grid">
+<div><label>Total</label><input id="invTotal" readonly></div>
+<div><label>Advance</label><input id="invAdvance" type="number" min="0" value="0" oninput="calcInvoice()"></div>
+<div><label>Balance</label><input id="invBalance" readonly></div>
+</div></section>
+<section class="card"><div class="actions">
+<button class="primary" onclick="saveInvoice()">💾 Save Invoice / Changes</button>
+<button class="secondary" onclick="reopenLastInvoice()">📂 دوبارہ کھولیں</button>
+<button class="secondary" onclick="shareInvoiceWhatsApp()">📱 WhatsApp</button>
+<button class="secondary" onclick="printInvoice()">🖨️ Print / Preview</button>
+</div><div id="invoiceStatus" class="status"></div></section>
+<section class="card"><h2>📚 Invoice History</h2>
+<input id="invoiceSearch" placeholder="🔍 Invoice / Order No. / Family / Person / Mobile / Item تلاش کریں" oninput="showInvoiceHistory(this.value)">
+<div id="invoiceHistory">محفوظ Invoice یہاں نظر آئیں گے۔</div></section>
+</section>
+
+<section id="backupScreen" class="screen">
+<section class="card"><h2>💾 Backup & Restore</h2>
+<p>Customer Records، Measurements، Images/Scans اور Invoices/History کا مکمل Local Backup بنائیں اور نئے موبائل پر Restore کریں۔</p>
+<div class="actions">
+<button class="primary" onclick="exportBackup()">⬇️ Backup بنائیں</button>
+<button class="secondary" onclick="document.getElementById('restoreFile').click()">⬆️ Restore کریں</button>
+<input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">
+</div>
+<div id="backupStatus" class="status">Backup/Restore تیار ہے۔</div>
+</section>
+<section class="card"><h2>☁️ Cloud Sync — Mobile + Laptop</h2>
+<p>ایک ہی Supabase account موبائل اور لیپ ٹاپ دونوں میں استعمال کریں۔ Internet ہو تو Sync کریں؛ Internet نہ ہو تو App Local طور پر چلتی رہے گی۔</p>
+<div class="grid">
+<div><label>Supabase Project URL</label><input id="supabaseUrl" placeholder="https://your-project.supabase.co"></div>
+<div><label>Publishable / Anon Key</label><input id="supabaseKey" type="password" placeholder="Publishable / Anon key"></div>
+<div><label>Cloud Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="اپنا email"></div>
+<div><label>Cloud Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="کم از کم 6 حروف"></div>
+</div>
+<div class="actions" style="margin-top:10px">
+<button class="secondary" onclick="saveCloudSettings()">💾 Settings محفوظ کریں</button>
+<button class="secondary" onclick="cloudSignUp()">👤 نیا Cloud Account</button>
+<button class="secondary" onclick="cloudSignIn()">🔐 Email Login</button>
+<button class="primary" onclick="googleSignIn()">🔵 Continue with Google / Gmail</button>
+<button class="secondary" onclick="cloudSignOut()">Logout</button>
+<button class="primary" onclick="syncNow()">☁️ Sync Now</button>
+</div>
+<div id="cloudSetupStatus" class="status">Cloud ابھی connect نہیں ہے۔</div>
+</section>
+</section>
+</main>
+<script>
+const M={
+"قمیض":{"sizes":["لمبائی","بازو","تیرا","گلہ","چھاتی","کمر","گھیرا","شلوار لمبائی","شلوار پائنچہ","پائنچہ چال","پائنچہ کاٹنا"],"options":["ڈبل کف","سنگل کف","کف سیدھا","بازو گول","کف گول","کف کٹ","گھیرا گول","گھیرا سیدھا","کالر فرنچ","کالر 6","کالر سائز: 2","کالر سائز: 2½","کالر سائز: 3","کالر سائز: 2¼","بین گول","بین سیدھا","بین 1","بین 1.25","ڈبل سلائی","سنگل سلائی","ٹرپل سلائی","شلوار پاکٹ","ایک سائیڈ پاکٹ","دو سائیڈ پاکٹ"]},
+"شلوار":{"sizes":["شلوار لمبائی","شلوار پائنچہ","پائنچہ چال","پائنچہ کاٹا"],"options":[]},
+"پاجامہ":{"sizes":["پاجامہ سائز","لمبائی","پائنچہ","ہپ","گھورا","لاسٹ گوری"],"options":[]},
+"شرٹ":{"sizes":["لمبائی","بازو","تیرا","گلہ","چھاتی","کمر","گھیرا"],"options":["سادہ پٹی","گھیرا گول","گھیرا سیدھا","وی کالر","کالر 6","کالر 2","کالر سائز: 2","کالر سائز: 2½","کالر سائز: 3"]},
+"ویسکوٹ":{"sizes":["لمبائی","تیرا","گلہ","چھاتی","کمر","ہپ"],"options":["بین گول","بین سیدھا","گول گلہ","وی گلہ","گھیرا گول","گھیرا سیدھا","5 بٹن","6 بٹن","فینسی بٹن","سادہ بٹن","تین والٹ","ڈبل بون","سنگل بون","ویسکوٹ چانپا"]},
+"کوٹ":{"sizes":["لمبائی","بازو","تیرا","گلہ","چھاتی","کمر","ہپ","کراس بیک","ہاف بیک","گھیرہ گول"],"options":["گھیرا سیدھا","گھیرا گول","سنگل پریس","امریکن نپیل","سائیڈ چاک","ڈبل پریس","ٹو بٹن","ون بٹن","ڈریس نپیل","بیک چاک","چانپا","ڈریس کوٹ","نپیل","سائز: 2¼","سائز: 2½","سائز: 3","سائز: 3½"]},
+"پینٹ":{"sizes":["کمر","ہپ","لمبائی","گھوٹا","پائنچہ","گولائی"],"options":["بیک پاکٹ سنگل","بیک پاکٹ ڈبل","پائنچہ ترچائی","پائنچہ ٹرن","ڈبل پلیٹ","سنگل پلیٹ"]},
+"تھری پیس ویسکوٹ":{"sizes":["لمبائی","تیرا","چھاتی","کمر"],"options":["سنگل پریس","ڈبل پریس","وی گلہ","گول گلہ","نپیل","5 بٹن","3 بٹن","4 بٹن","گھیرا سیدھا","یو گلہ"]},
+"شیروانی":{"sizes":["لمبائی","بازو","تیرا","گلہ","چھاتی","کمر","ہپ","کراس بیک"],"options":["بین گول","بین سیدھا","بین بیک پائپ"]}
+},N=Object.keys(M),selectedItems=new Set();let selectedRecord=null,selectedRecordId=null,images=[],scan=null,editingRecordId=null;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));if(id==='home')n1.classList.add('on');if(id==='customer')n2.classList.add('on');if(id==='searchScreen')n3.classList.add('on');if(id==='invoiceScreen'){n4.classList.add('on');
+function exportBackup(){
+  const storage={};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k!==null) storage[k]=localStorage.getItem(k);
+  }
+  const data={app:"AZEEM sewmens",version:1,exportedAt:new Date().toISOString(),storage};
+  const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+  const url=URL.createObjectURL(blob), a=document.createElement("a");
+  const d=new Date();
+  a.download=`AZEEM_sewmens_Backup_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+  a.href=url; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  backupStatus.textContent="✓ مکمل Backup فائل تیار ہوگئی۔";
+}
+function restoreBackup(event){
+  const file=event.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(data.app!=="AZEEM sewmens" || !data.storage)throw new Error("غلط Backup فائل");
+      if(!confirm("موجودہ Chrome Data replace ہوگا۔ کیا Restore کرنا ہے؟"))return;
+      localStorage.clear();
+      Object.entries(data.storage).forEach(([k,v])=>localStorage.setItem(k,v));
+      backupStatus.textContent="✓ Restore مکمل ہوگیا۔";
+      setTimeout(()=>location.reload(),700);
+    }catch(e){backupStatus.textContent="Restore میں مسئلہ: "+e.message}
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+populateInvoiceItems();showInvoiceHistory()}if(id==='backupScreen'){n5.classList.add('on')}}
+N.forEach((n,i)=>{let b=document.createElement('button');b.className='item';b.textContent=(i+1)+'. '+n;b.onclick=()=>toggleItem(n,b);items.appendChild(b)});
+function toggleItem(n,b){if(selectedItems.has(n)){selectedItems.delete(n);b.classList.remove('active');document.getElementById('d'+N.indexOf(n)).remove()}else{selectedItems.add(n);b.classList.add('active');renderItem(n)}}
+function renderItem(n){
+  let d=M[n],box=document.createElement('section');
+  box.className='card'; box.id='d'+N.indexOf(n);
+  let h='<h2>'+n+'</h2><div class="grid"><div><label>👨‍🔧 کاریگر کا نام</label><input data-craftsman placeholder="یہ آئٹم کس کاریگر نے تیار کی؟"></div></div><h3>سائز / ناپ</h3><div class="grid">';
+  d.sizes.forEach(s=>h+='<div><label>'+s+'</label><input data-size="'+s+'"></div>');
+  h+='</div>';
+  if(d.options.length){
+    h+='<h3>OPTIONS — کسی Option پر کلک کرکے اس کی الگ تفصیل لکھیں</h3><div class="checks">';
+    d.options.forEach(o=>{
+      const escItem=String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      const escOpt=String(o).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      h+='<label class="check"><input type="checkbox" data-opt="'+o+'"> <span class="option-detail-link" data-option-detail-link="'+o+'" onclick="event.preventDefault();event.stopPropagation();openOptionDetail(\''+escItem+'\',\''+escOpt+'\')">'+o+' 📝</span></label>';
+    });
+    h+='</div>';
+  }
+  h+='<h3>مزید تفصیل</h3><textarea data-extra></textarea>';
+  box.innerHTML=h; details.appendChild(box);
+}
+
+function byId(id){return document.getElementById(id);}
+function val(id){const el=byId(id);return el?String(el.value||'').trim():'';}
+function setVal(id,v){const el=byId(id);if(el)el.value=v??'';}
+function safeId(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():('rec_'+Date.now()+'_'+Math.random().toString(16).slice(2));}
+function nextOrderNo(){let max=0;records().forEach(r=>{const n=parseInt(String(r.customer?.serial||'').replace(/\D/g,''),10);if(Number.isFinite(n))max=Math.max(max,n)});return String(max+1).padStart(4,'0');}
+function collectCurrentItems(){const arr=[];selectedItems.forEach(n=>{const b=byId('d'+N.indexOf(n));if(!b)return;const sizes={},options=[],optionDetails={};b.querySelectorAll('[data-size]').forEach(x=>sizes[x.dataset.size]=x.value);b.querySelectorAll('[data-opt]:checked').forEach(x=>options.push(x.dataset.opt));b.querySelectorAll('[data-option-detail-link]').forEach(x=>{const t=(x.dataset.optionDetailText||'').trim();if(t)optionDetails[x.dataset.optionDetailLink]=t;});arr.push({item:n,craftsman:(b.querySelector('[data-craftsman]')?.value||'').trim(),sizes,options,optionDetails,moreDetails:(b.querySelector('[data-extra]')?.value||'')});});return arr;}
+let optionDetailTarget=null;
+function openOptionDetail(item,option){const b=byId('d'+N.indexOf(item));if(!b)return;const link=[...b.querySelectorAll('[data-option-detail-link]')].find(x=>x.dataset.optionDetailLink===option);optionDetailTarget={item,option,link};byId('optionDetailTitle').textContent='📝 '+item+' — '+option+' کی تفصیل';byId('optionDetailText').value=link?.dataset.optionDetailText||'';byId('optionDetailModal').style.display='flex';setTimeout(()=>byId('optionDetailText').focus(),50);}
+function saveOptionDetail(){if(!optionDetailTarget)return;const t=byId('optionDetailText').value.trim();if(optionDetailTarget.link)optionDetailTarget.link.dataset.optionDetailText=t;const b=byId('d'+N.indexOf(optionDetailTarget.item));const cb=[...b.querySelectorAll('[data-opt]')].find(x=>x.dataset.opt===optionDetailTarget.option);if(cb)cb.checked=true;byId('optionDetailModal').style.display='none';optionDetailTarget=null;}
+function closeOptionDetail(){byId('optionDetailModal').style.display='none';optionDetailTarget=null;}
+
+function saveRecord(){
+  try{
+    const customer={name:val('name'),number:val('number'),register:val('register'),serial:val('serial')||nextOrderNo(),booking:val('booking'),returnDate:val('returnDate'),notes:val('notes')};
+    if(!customer.name){byId('saveStatus').textContent='⚠️ Customer Name ضروری ہے۔';return;}
+    setVal('serial',customer.serial);
+    const old=editingRecordId?findRecord(editingRecordId):null;
+    const id=old?old.recordId:safeId();
+    const now=new Date(); const snapshot=old?{savedAt:old.savedAt||new Date().toISOString(),customer:JSON.parse(JSON.stringify(old.customer||{})),items:JSON.parse(JSON.stringify(old.items||[])),images:[...(old.images||[])],scan:old.scan||null,more:old.more||''}:null; const history=old?[...(old.sizeHistory||[])]:[]; if(snapshot) history.push(snapshot); const r={recordId:id,customer,items:collectCurrentItems(),images:[...images],scan:scan,more:old?.more||'',savedAt:now.toISOString(),updatedAt:old?now.toISOString():null,version:(old?.version||1)+(old?1:0),sizeHistory:history};
+    localStorage.setItem('AZEEM sewmens:'+id,JSON.stringify(r));
+    localStorage.setItem('AZEEM sewmens:lastRecordId',id);
+    selectedRecord=r;selectedRecordId=id;editingRecordId=null;
+    byId('saveStatus').textContent=old?'✓ Size / Customer Record Update ہوگیا — پچھلا Size Old Size History میں محفوظ ہے۔':'✓ Customer + Size/Form Local میں محفوظ ہوگیا۔';
+    const saveBtn=document.querySelector('#customer button[onclick=\"saveRecord()\"]');
+    if(saveBtn){saveBtn.textContent='SAVE CUSTOMER';saveBtn.classList.remove('primary');}
+
+    renderSelectedRecord();
+  }catch(e){console.error(e);byId('saveStatus').textContent='⚠️ Save میں مسئلہ: '+e.message;}
+}
+function records(){const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('AZEEM sewmens:')&&!k.includes('lastRecordId')){try{const r=JSON.parse(localStorage.getItem(k));if(r&&r.customer&&r.customer.name)a.push(r)}catch(e){}}}return a.sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));}
+function findRecord(id){const key='AZEEM sewmens:'+id;try{const r=JSON.parse(localStorage.getItem(key));return r&&r.customer?r:null}catch(e){return null}}
+function weekdayStamp(iso){const d=new Date(iso||Date.now());return d.toLocaleDateString('ur-PK',{weekday:'long',year:'numeric',month:'2-digit',day:'2-digit'})+' — '+d.toLocaleTimeString('ur-PK',{hour:'2-digit',minute:'2-digit'});}
+function setSizeButtons(enabled){const el=byId('settingsSelected');if(!el)return;el.innerHTML=enabled&&selectedRecord?'<b>Customer Size منتخب ہے:</b> '+escapeHtml(selectedRecord.customer.name||'')+' — اب View / Edit / Delete / Print کر سکتے ہیں۔':'پہلے Customer Size منتخب کریں۔';}
+function customerKey(r){return [r.customer?.name,r.customer?.number,r.customer?.register].map(v=>String(v||'').trim().toLowerCase()).filter(Boolean).join('|');}
+function searchRecords(){const q=val('search').toLowerCase();const box=byId('results');box.innerHTML='';if(!q){return;}const found=records().filter(r=>[r.customer.name,r.customer.number,r.customer.register,r.customer.serial].some(v=>String(v||'').toLowerCase().includes(q)));if(!found.length){box.innerHTML='<div class="result">کوئی Customer نہیں ملا۔</div>';return;}found.forEach(r=>{const d=document.createElement('div');d.className='result';d.innerHTML='<b>'+escapeHtml(r.customer.name)+'</b><br>Mobile: '+escapeHtml(r.customer.number||'—')+' | Register: '+escapeHtml(r.customer.register||'—')+' | Order: '+escapeHtml(r.customer.serial||'—');d.onclick=()=>selectRecord(r);box.appendChild(d);});}
+function escapeHtml(x){return String(x??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));}
+function sameCustomer(a,b){return customerKey(a)===customerKey(b);}
+function selectRecord(r){selectedRecord=r;selectedRecordId=r.recordId;renderSelectedRecord();}
+function renderSelectedRecord(){if(!selectedRecord)return;byId('selected').innerHTML='<b>'+escapeHtml(selectedRecord.customer.name)+'</b><br>Mobile: '+escapeHtml(selectedRecord.customer.number||'—')+' | Register: '+escapeHtml(selectedRecord.customer.register||'—')+' | Order: '+escapeHtml(selectedRecord.customer.serial||'—');renderPreviousSizes();}
+function customerRecords(r){return records().filter(x=>sameCustomer(x,r)).sort((a,b)=>String(a.savedAt||'').localeCompare(String(b.savedAt||'')));}
+function sizeDetailHtml(r, oldLabel){
+  const items=(r.items||[]).map((x,i)=>{
+    const rows=Object.entries(x.sizes||{}).map(([k,v])=>'<tr><th>'+escapeHtml(k)+'</th><td>'+escapeHtml(v||'')+'</td></tr>').join('');
+    const opts=(x.options||[]).map(o=>'<li>'+escapeHtml(o)+(x.optionDetails&&x.optionDetails[o]?' — '+escapeHtml(x.optionDetails[o]):'')+'</li>').join('');
+    const extra=x.moreDetails?'<p><b>مزید تفصیل:</b> '+escapeHtml(x.moreDetails)+'</p>':'';
+    return '<section class="size-detail"><h4>'+escapeHtml(x.item||'آئٹم')+'</h4>'+(x.craftsman?'<p><b>کاریگر:</b> '+escapeHtml(x.craftsman)+'</p>':'')+'<table>'+rows+'</table>'+(opts?'<b>Options</b><ul>'+opts+'</ul>':'')+extra+'<div class="size-actions"><button type="button" onclick="printSingleItem(\''+String(r.recordId).replace(/'/g,"\\'")+'\','+i+',true)">🖨️ اس آئٹم کا Print</button></div></section>';
+  }).join('');
+  return '<div class="meta"><b>'+oldLabel+'</b> — '+weekdayStamp(r.updatedAt||r.savedAt)+'<br>Order: '+escapeHtml(r.customer?.serial||'—')+'</div>'+items;
+}
+function renderPreviousSizes(){
+  const list=byId('previous');
+  if(!selectedRecord){list.innerHTML='';return;}
+  const r=selectedRecord, hist=r.sizeHistory||[];
+  let html='<div class="size-row current-size">'+sizeDetailHtml(r,'🟢 Current Size')+'<div class="size-actions"><button type="button" class="primary" onclick="editSizeById(\''+String(r.recordId).replace(/'/g,"\\'")+'\')">✏️ Edit / Update</button><button type="button" onclick="printSizeById(\''+String(r.recordId).replace(/'/g,"\\'")+'\')">🖨️ Customer Size Print</button><button type="button" class="danger" onclick="deleteSizeById(\''+String(r.recordId).replace(/'/g,"\\'")+'\')">🗑️ Delete</button></div></div>';
+  if(hist.length){
+    html+='<h3>📜 Old Size History</h3>';
+    html+=hist.slice().reverse().map((h,i)=>{const hi=hist.length-1-i;return '<div class="size-row old-size">'+sizeDetailHtml({...h,recordId:r.recordId},'🟡 Old Size '+(hist.length-i))+'<div class="size-actions"><button type="button" class="primary" onclick="useOldSizeByIndex(\''+String(r.recordId).replace(/'/g,"\\'")+'\','+hi+')">📥 Use as Current Size</button><button type="button" onclick="printOldSizeByIndex(\''+String(r.recordId).replace(/'/g,"\\'")+'\','+hi+')">🖨️ Print</button><button type="button" class="danger" onclick="deleteOldSizeByIndex(\''+String(r.recordId).replace(/'/g,"\\'")+'\','+hi+')">🗑️ Delete Old Size</button></div></div>';}).join('');
+  } else html+='<div class="muted">ابھی کوئی Old Size History نہیں۔</div>';
+  list.innerHTML=html;
+  byId('customerSizeList').innerHTML='<div class="muted">Current Size اور Old Size History مکمل ناپ، Options، تاریخ، دن اور وقت کے ساتھ محفوظ ہیں۔</div>';
+  setSizeButtons(true);
+}
+function usePrevious(){if(selectedRecord)useRecord(selectedRecord);}
+function useOldSizeByIndex(id,index){
+  const r=findRecord(id); if(!r || !Array.isArray(r.sizeHistory) || !r.sizeHistory[index]) return;
+  const oldCurrent=JSON.parse(JSON.stringify(r));
+  delete oldCurrent.sizeHistory;
+  const chosen=JSON.parse(JSON.stringify(r.sizeHistory[index]));
+  const newHistory=r.sizeHistory.filter((_,i)=>i!==index);
+  if(oldCurrent.items?.length) newHistory.push(oldCurrent);
+  const now=new Date().toISOString();
+  const nr={...r,customer:chosen.customer||r.customer,items:chosen.items||[],images:chosen.images||[],scan:chosen.scan||null,more:chosen.more||'',savedAt:r.savedAt||now,updatedAt:now,version:(r.version||1)+1,sizeHistory:newHistory};
+  localStorage.setItem('AZEEM sewmens:'+id,JSON.stringify(nr));
+  selectedRecord=nr;selectedRecordId=id;
+  renderSelectedRecord();
+  byId('saveStatus').textContent='✓ منتخب Old Size اب Current Size بن گیا۔ سابقہ Current Size History میں محفوظ ہے۔';
+}
+function deleteOldSizeByIndex(id,index){
+  const r=findRecord(id); if(!r || !Array.isArray(r.sizeHistory) || !r.sizeHistory[index]) return;
+  if(!confirm('کیا یہ Old Size History والا ناپ حذف کرنا ہے؟')) return;
+  r.sizeHistory.splice(index,1);
+  r.updatedAt=new Date().toISOString(); r.version=(r.version||1)+1;
+  localStorage.setItem('AZEEM sewmens:'+id,JSON.stringify(r));
+  selectedRecord=r; selectedRecordId=id; renderSelectedRecord();
+}
+function printOldSizeByIndex(id,index){
+  const r=findRecord(id); if(!r || !r.sizeHistory?.[index]) return;
+  const h={...r.sizeHistory[index],recordId:id};
+  const body=(h.items||[]).map((x,i)=>{const rows=Object.entries(x.sizes||{}).map(([k,v])=>'<tr><th>'+escapeHtml(k)+'</th><td>'+escapeHtml(v||'')+'</td></tr>').join('');const opts=(x.options||[]).map(o=>'<li>'+escapeHtml(o)+(x.optionDetails&&x.optionDetails[o]?' — '+escapeHtml(x.optionDetails[o]):'')+'</li>').join('');return '<section class="size-detail"><h2>'+escapeHtml(x.item||'Size')+'</h2><table>'+rows+'</table>'+(opts?'<b>Options</b><ul>'+opts+'</ul>':'')+'</section>';}).join('');
+  buildPrintSheet('Old Size Print','<h1>Old Size — '+escapeHtml(r.customer?.name||'')+'</h1><p><b>Order:</b> '+escapeHtml(r.customer?.serial||'—')+'</p><p><b>Date/Time:</b> '+weekdayStamp(h.updatedAt||h.savedAt)+'</p>'+body);
+}
+function useSizeById(id){const r=findRecord(id);if(r)useRecord(r);}
+function useRecord(r){
+  selectedRecord=r;selectedRecordId=r.recordId;
+  setVal('name',r.customer.name);setVal('number',r.customer.number);setVal('register',r.customer.register);setVal('serial',r.customer.serial);setVal('booking',r.customer.booking);setVal('returnDate',r.customer.returnDate);setVal('notes',r.customer.notes);
+  selectedItems=new Set();document.querySelectorAll('#items .item').forEach(b=>b.classList.remove('active'));byId('details').innerHTML='';
+  (r.items||[]).forEach(x=>{const btn=[...document.querySelectorAll('#items .item')].find(b=>b.textContent.includes(x.item));if(btn){selectedItems.add(x.item);btn.classList.add('active');renderItem(x.item);const b=byId('d'+N.indexOf(x.item));Object.entries(x.sizes||{}).forEach(([k,v])=>{const el=b.querySelector('[data-size="'+CSS.escape(k)+'"]');if(el)el.value=v;});(x.options||[]).forEach(o=>{const el=[...b.querySelectorAll('[data-opt]')].find(z=>z.dataset.opt===o);if(el)el.checked=true;});Object.entries(x.optionDetails||{}).forEach(([o,t])=>{const el=[...b.querySelectorAll('[data-option-detail-link]')].find(z=>z.dataset.optionDetailLink===o);if(el)el.dataset.optionDetailText=t;});const cr=b.querySelector('[data-craftsman]');if(cr)cr.value=x.craftsman||'';const ex=b.querySelector('[data-extra]');if(ex)ex.value=x.moreDetails||'';}});
+  images=[...(r.images||[])];scan=r.scan||null;renderImagesAndScan();byId('saveStatus').textContent=editingRecordId?'✏️ Edit Mode: اسی Record کو Update کیا جائے گا۔':'✓ Previous Size فارم میں لایا گیا۔ Save کرنے سے نیا Record بنے گا؛ پرانا محفوظ رہے گا۔';
+}
+function renderImagesAndScan(){const g=byId('gallery');if(g)g.innerHTML=images.map(x=>'<div class="thumb"><img src="'+x+'"></div>').join('');const sp=byId('scanPreview');if(sp)sp.innerHTML=scan?'<img src="'+scan+'" style="max-width:100%;max-height:280px;border-radius:9px">':'';}
+function editSelectedSize(){if(selectedRecord)editSizeById(selectedRecord.recordId);}
+function editSizeById(id){
+  const r=findRecord(id);
+  if(!r){alert('یہ Customer Size Record نہیں ملا۔');return;}
+  editingRecordId=id;
+  selectedRecord=r;
+  selectedRecordId=id;
+  show('customer');
+  useRecord(r);
+  byId('saveStatus').textContent='✏️ Size Edit Mode فعال ہے — ناپ/Options تبدیل کریں اور UPDATE SIZE دبائیں۔ پرانا Size History میں محفوظ ہوگا۔';
+  const saveBtn=document.querySelector('#customer button[onclick=\"saveRecord()\"]');
+  if(saveBtn){saveBtn.textContent='UPDATE SIZE';saveBtn.classList.add('primary');}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteSelectedSize(){if(selectedRecord)deleteSizeById(selectedRecord.recordId);}
+function deleteSizeById(id){
+  const r=findRecord(id); if(!r)return;
+  if(!confirm('کیا Current Size حذف کرنا ہے؟ اگر Old Size موجود ہے تو تازہ ترین Old Size کو Current بنایا جا سکتا ہے۔'))return;
+  const hist=Array.isArray(r.sizeHistory)?r.sizeHistory:[];
+  if(hist.length){
+    const chosen=JSON.parse(JSON.stringify(hist[hist.length-1]));
+    const remaining=hist.slice(0,-1);
+    const oldCurrent=JSON.parse(JSON.stringify(r)); delete oldCurrent.sizeHistory;
+    if(oldCurrent.items?.length) remaining.push(oldCurrent);
+    const nr={...r,customer:chosen.customer||r.customer,items:chosen.items||[],images:chosen.images||[],scan:chosen.scan||null,more:chosen.more||'',updatedAt:new Date().toISOString(),version:(r.version||1)+1,sizeHistory:remaining};
+    localStorage.setItem('AZEEM sewmens:'+id,JSON.stringify(nr)); selectedRecord=nr; selectedRecordId=id; renderSelectedRecord();
+    byId('saveStatus').textContent='✓ Current Size حذف کر کے تازہ ترین Old Size کو Current بنا دیا گیا۔';
+  } else {
+    localStorage.removeItem('AZEEM sewmens:'+id); if(selectedRecordId===id){selectedRecord=null;selectedRecordId=null;byId('selected').textContent='Customer منتخب کریں۔';} renderPreviousSizes(); showCustomerSizeList();
+  }
+}
+function buildPrintSheet(title,body){
+  let sheet=byId('azeemPrintSheet');
+  if(sheet)sheet.remove();
+  sheet=document.createElement('div'); sheet.id='azeemPrintSheet'; sheet.className='print-sheet';
+  sheet.innerHTML=body; document.body.appendChild(sheet);
+  const cleanup=()=>{sheet.remove();window.removeEventListener('afterprint',cleanup)};
+  window.addEventListener('afterprint',cleanup);
+  setTimeout(()=>window.print(),120);
+}
+function printSelectedSize(){if(selectedRecord)printSizeById(selectedRecord.recordId);}
+function printSingleItem(id,index,showOrder){
+  const r=findRecord(id); if(!r)return; const x=(r.items||[])[index]; if(!x)return;
+  const sizeRows=Object.entries(x.sizes||{}).map(([k,v])=>'<tr><th>'+escapeHtml(k)+'</th><td>'+escapeHtml(v||'')+'</td></tr>').join('');
+  const opts=(x.options||[]).map(o=>'<li>'+escapeHtml(o)+(x.optionDetails&&x.optionDetails[o]?' — '+escapeHtml(x.optionDetails[o]):'')+'</li>').join('');
+  const orderBlock=showOrder?'<div><b>Order Number:</b> '+escapeHtml(r.customer.serial||'—')+'</div>':'';
+  buildPrintSheet('Customer Size Print','<h1>'+escapeHtml(x.item||'Size')+'</h1><div class="head"><div><b>Customer:</b> '+escapeHtml(r.customer.name||'')+'</div>'+orderBlock+'</div>'+(x.craftsman?'<p><b>کاریگر:</b> '+escapeHtml(x.craftsman)+'</p>':'')+'<table>'+sizeRows+'</table>'+(opts?'<b>Options</b><ul>'+opts+'</ul>':'')+(x.moreDetails?'<p><b>مزید تفصیل:</b> '+escapeHtml(x.moreDetails)+'</p>':''));
+}
+function printBlankSimpleForm(){
+  buildPrintSheet('Form Print','<h1>خالی سادہ فارم</h1><div class="top"><div>کسٹمر نام: __________________</div><div>موبائل نمبر: __________________</div><div>آئٹم: __________________</div><div>آرڈر نمبر: __________________</div></div><table><tr><th>سائز / پیمائش</th><th>درج کریں</th></tr><tr><td>لمبائی</td><td></td></tr><tr><td>بازو</td><td></td></tr><tr><td>تیرا</td><td></td></tr><tr><td>گلہ</td><td></td></tr><tr><td>چھاتی</td><td></td></tr><tr><td>کمر</td><td></td></tr><tr><td>ہپ / گھیرہ</td><td></td></tr></table><div class="section"><b>آپشن / خاص ہدایت</b><div class="lines"></div></div><div class="footer"><div>کاریگر دستخط: __________________</div><div>تاریخ: __________________</div></div>');
+}
+function printSizeById(id){
+  const r=findRecord(id);if(!r)return;
+  const items=(r.items||[]).map(x=>{const sizeRows=Object.entries(x.sizes||{}).map(([k,v])=>'<tr><th>'+escapeHtml(k)+'</th><td>'+escapeHtml(v||'')+'</td></tr>').join('');const opts=(x.options||[]).map(o=>'<li>'+escapeHtml(o)+(x.optionDetails&&x.optionDetails[o]?' — '+escapeHtml(x.optionDetails[o]):'')+'</li>').join('');return '<section class="item"><h2>'+escapeHtml(x.item||'آئٹم')+'</h2>'+(x.craftsman?'<p><b>کاریگر:</b> '+escapeHtml(x.craftsman)+'</p>':'')+'<table>'+sizeRows+'</table>'+(opts?'<b>Options</b><ul>'+opts+'</ul>':'')+(x.moreDetails?'<p><b>مزید تفصیل:</b> '+escapeHtml(x.moreDetails)+'</p>':'')+'</section>';}).join('');
+  buildPrintSheet('Customer Size Print','<h1>Customer Size Print</h1><div class="head"><div><b>Customer Name:</b> '+escapeHtml(r.customer.name||'')+'</div><div><b>Order Number:</b> '+escapeHtml(r.customer.serial||'—')+'</div></div><p><b>تاریخ/دن/وقت:</b> '+weekdayStamp(r.updatedAt||r.savedAt)+'</p>'+items);
+}
+function showAllCustomers(){const box=byId('customerSizeList');const rs=records();const groups=[];const seen=new Set();rs.forEach(r=>{const k=customerKey(r);if(seen.has(k))return;seen.add(k);groups.push(r);});box.innerHTML='<h3>👥 Customer List / History</h3>'+groups.map(r=>'<div class="size-row"><b>'+escapeHtml(r.customer.name)+'</b><br>Mobile: '+escapeHtml(r.customer.number||'—')+' | Register: '+escapeHtml(r.customer.register||'—')+' | Sizes: '+customerRecords(r).length+'<div class="size-actions"><button type="button" onclick="selectRecord(findRecord(\''+r.recordId+'\'))">📜 Open Sizes</button></div></div>').join('')||'<div class="muted">کوئی Customer محفوظ نہیں۔</div>';}
+function showCustomerSizeList(){const box=byId('customerSizeList');const rs=records();if(!rs.length){box.innerHTML='<div class="muted">ابھی کوئی Customer Size محفوظ نہیں۔</div>';return;}const groups=[];const seen=new Set();rs.forEach(r=>{const k=customerKey(r);if(seen.has(k))return;seen.add(k);groups.push(r);});box.innerHTML='<h3>📚 Customer Size List</h3>'+groups.map(r=>'<div class="size-row"><b>'+escapeHtml(r.customer.name)+'</b><br>Order: '+escapeHtml(r.customer.serial||'—')+' | Sizes: '+customerRecords(r).length+'<div class="size-actions"><button type="button" onclick="selectRecord(findRecord(\''+r.recordId+'\'))">📜 Open Sizes</button><button type="button" class="primary" onclick="selectRecord(findRecord(\''+r.recordId+'\'));printSelectedSize()">🖨️ Customer Size Print</button></div></div>').join('');}
+function loadBrandSettings(){
+  const name=localStorage.getItem('AZEEM_BRAND_NAME')||'';
+  const color=localStorage.getItem('AZEEM_BRAND_COLOR')||'#17212b';
+  const logo=localStorage.getItem('AZEEM_BRAND_LOGO')||'';
+  const n=byId('brandName'), c=byId('brandColor'), p=byId('brandLogoPreview');
+  if(n)n.value=name;
+  if(c)c.value=color;
+  if(p)p.innerHTML=logo?'<img src="'+logo+'" style="max-width:140px;max-height:70px;border-radius:8px;border:1px solid #ddd;padding:4px">':'';
+  const h=byId('appHeader');
+  if(h)h.style.background=color;
+  const d=byId('brandNameDisplay');
+  if(d)d.textContent=name;
+  const lw=byId('brandLogoWrap');
+  if(lw)lw.innerHTML=logo?'<img src="'+logo+'" alt="Logo" style="width:56px;height:56px;max-width:56px;max-height:56px;object-fit:contain;vertical-align:middle;background:#fff;border-radius:8px;padding:2px">':'';
+  const dt=byId('dashboardTitle');
+  if(dt)dt.textContent=name?name+' — Dashboard':'Dashboard';
+}
+function saveBrandSettings(){
+  const name=(byId('brandName')?.value||'').trim();
+  const color=byId('brandColor')?.value||'#17212b';
+  const file=byId('brandLogoFile')?.files?.[0];
+  const finish=(logo)=>{
+    localStorage.setItem('AZEEM_BRAND_NAME',name);
+    localStorage.setItem('AZEEM_BRAND_COLOR',color);
+    if(logo!==undefined)localStorage.setItem('AZEEM_BRAND_LOGO',logo);
+    loadBrandSettings();
+    byId('brandStatus').textContent='✓ نام، لوگو اور کلر محفوظ ہوگئے۔';
+  };
+  if(file){
+    const reader=new FileReader();
+    reader.onload=()=>finish(reader.result);
+    reader.readAsDataURL(file);
+  }else finish(undefined);
+}
+function clearBrandLogo(){
+  localStorage.removeItem('AZEEM_BRAND_LOGO');
+  if(byId('brandLogoFile'))byId('brandLogoFile').value='';
+  loadBrandSettings();
+  byId('brandStatus').textContent='✓ Logo ہٹا دیا گیا۔';
+}
+
+const AZEEM_SYNC_TABLE='azeem_sync_snapshots';
+// AZEEM Supabase default settings (Publishable/Anon key only)
+const AZEEM_DEFAULT_SUPABASE_URL='https://pszzzntqlghcexbrqcsf.supabase.co';
+const AZEEM_DEFAULT_SUPABASE_KEY='sb_publishable_uHa6XbTOPUUcwf7t3XKE5A_nhicuLpy';
+const AZEEM_SESSION_KEY='AZEEM_SUPABASE_SESSION';
+function cloudCfg(){return {u:(localStorage.getItem('AZEEM_SUPABASE_URL')||val('supabaseUrl')||AZEEM_DEFAULT_SUPABASE_URL).replace(/\/$/,''),k:localStorage.getItem('AZEEM_SUPABASE_KEY')||val('supabaseKey')||AZEEM_DEFAULT_SUPABASE_KEY};}
+function session(){try{return JSON.parse(localStorage.getItem(AZEEM_SESSION_KEY)||'null')}catch(e){return null}}
+function cloudHeaders(access){const c=cloudCfg(); return {'apikey':c.k,'Authorization':'Bearer '+access,'Content-Type':'application/json'};}
+function loadCloudSettings(){
+ const c=cloudCfg(); const ue=byId('supabaseUrl'),ke=byId('supabaseKey'); if(ue)ue.value=c.u;if(ke)ke.value=c.k;
+ const sess=session(); if(sess&&sess.access_token){cloud.textContent='✓ Login';cloudSetupStatus.textContent='✓ Cloud Login محفوظ ہے۔';}
+ else if(c.u&&c.k){cloud.textContent='✓ Settings محفوظ';cloudSetupStatus.textContent='✓ Supabase settings محفوظ ہیں۔ Login کریں۔';}
+}
+function saveCloudSettings(){
+ const u=val('supabaseUrl').trim().replace(/\/$/,''),k=val('supabaseKey').trim();
+ if(!u||!k){cloudSetupStatus.textContent='⚠️ Project URL اور Publishable/Anon Key دونوں درج کریں۔';return;}
+ localStorage.setItem('AZEEM_SUPABASE_URL',u);localStorage.setItem('AZEEM_SUPABASE_KEY',k);cloud.textContent='✓ Settings محفوظ';cloudSetupStatus.textContent='✓ Settings محفوظ ہوگئیں۔ اب Login کریں۔';
+}
+async function cloudAuth(path,body){const c=cloudCfg();if(!c.u||!c.k)throw new Error('پہلے Supabase URL اور Publishable/Anon Key محفوظ کریں۔');const r=await fetch(c.u+'/auth/v1/'+path,{method:'POST',headers:{'apikey':c.k,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Cloud login error');return j;}
+async function cloudSignUp(){try{saveCloudSettings();const email=val('cloudEmail').trim(),password=val('cloudPassword');if(!email||password.length<6)throw new Error('Email اور کم از کم 6 حروف کا password دیں۔');const j=await cloudAuth('signup',{email,password});if(j.access_token){localStorage.setItem(AZEEM_SESSION_KEY,JSON.stringify(j));cloudSetupStatus.textContent='✓ Account بن گیا اور Login ہوگیا۔';cloud.textContent='✓ Login';await syncNow();}else cloudSetupStatus.textContent='✓ Account بن گیا۔ اگر email confirmation مانگے تو email confirm کرکے Login کریں۔';}catch(e){cloudSetupStatus.textContent='⚠️ '+e.message;}}
+async function cloudSignIn(){try{saveCloudSettings();const email=val('cloudEmail').trim(),password=val('cloudPassword');if(!email||!password)throw new Error('Email اور password دیں۔');const j=await cloudAuth('token?grant_type=password',{email,password});localStorage.setItem(AZEEM_SESSION_KEY,JSON.stringify(j));cloud.textContent='✓ Login';cloudSetupStatus.textContent='✓ Cloud Login ہوگیا۔';await syncNow();}catch(e){cloudSetupStatus.textContent='⚠️ '+e.message;}}
+function googleSignIn(){
+ try{
+  const c=cloudCfg();
+  if(!c.u||!c.k){cloudSetupStatus.textContent='⚠️ پہلے Supabase Project URL اور Publishable/Anon Key محفوظ کریں۔';return;}
+  if(!navigator.onLine){cloudSetupStatus.textContent='📵 Google Login کے لیے Internet ضروری ہے۔';return;}
+  const redirect=window.location.href.split('#')[0];
+  const url=c.u+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redirect);
+  window.location.href=url;
+ }catch(e){cloudSetupStatus.textContent='⚠️ Google Login شروع نہیں ہوسکا: '+e.message;}
+}
+function handleGoogleCallback(){
+ const hash=window.location.hash||'';
+ if(!hash.includes('access_token='))return;
+ const p=new URLSearchParams(hash.replace(/^#/,''));
+ const access=p.get('access_token'),refresh=p.get('refresh_token'),expires=p.get('expires_in');
+ if(!access)return;
+ try{
+  const user=JSON.parse(localStorage.getItem('AZEEM_GOOGLE_USER')||'null');
+  const sess={access_token:access,refresh_token:refresh,expires_in:Number(expires||3600),user:user||null};
+  localStorage.setItem(AZEEM_SESSION_KEY,JSON.stringify(sess));
+  cloud.textContent='✓ Google Login';
+  cloudSetupStatus.textContent='✓ Google/Gmail Login ہوگیا۔ اب Sync کیا جا سکتا ہے۔';
+  history.replaceState(null,'',window.location.pathname+window.location.search);
+  fetchGoogleUser(access);
+ }catch(e){cloudSetupStatus.textContent='⚠️ Google callback error';}
+}
+async function fetchGoogleUser(access){
+ try{const c=cloudCfg();const r=await fetch(c.u+'/auth/v1/user',{headers:{apikey:c.k,Authorization:'Bearer '+access}});if(r.ok){const u=await r.json();const s=session()||{};s.user=u;localStorage.setItem(AZEEM_SESSION_KEY,JSON.stringify(s));localStorage.setItem('AZEEM_GOOGLE_USER',JSON.stringify(u));await syncNow();}}catch(e){}
+}
+handleGoogleCallback();
+function cloudSignOut(){localStorage.removeItem(AZEEM_SESSION_KEY);cloud.textContent='Not connected';cloudSetupStatus.textContent='✓ Logout ہوگیا۔ Local data محفوظ ہے۔';}
+function localSnapshot(){const storage={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==AZEEM_SESSION_KEY&&k!=='AZEEM_SUPABASE_KEY'&&k!=='AZEEM_SUPABASE_URL')storage[k]=localStorage.getItem(k);}return storage;}
+function parseTime(v){const t=Date.parse(v||'');return Number.isFinite(t)?t:0;}
+function mergeStorage(local,remote){const out={...remote,...local};const keys=new Set([...Object.keys(local),...Object.keys(remote)]);keys.forEach(k=>{
+ let a=local[k],b=remote[k]; if(a==null){out[k]=b;return} if(b==null){out[k]=a;return}
+ if(k.startsWith('AZEEM sewmens:')){try{const A=JSON.parse(a),B=JSON.parse(b);out[k]=JSON.stringify(parseTime(A.updatedAt||A.savedAt)>=parseTime(B.updatedAt||B.savedAt)?A:B);}catch(e){}}
+ else if(k.startsWith('AZEEM_INVOICE:')){try{const A=JSON.parse(a),B=JSON.parse(b);out[k]=JSON.stringify(parseTime(A.updatedAt||A.savedAt)>=parseTime(B.updatedAt||B.savedAt)?A:B);}catch(e){}}
+ else if(k==='AZEEM_BRAND_NAME'||k==='AZEEM_BRAND_COLOR'||k==='AZEEM_BRAND_LOGO') { /* local wins */ }
+ });return out;}
+async function syncNow(){
+ const c=cloudCfg(),sess=session();
+ if(!navigator.onLine){cloud.textContent='📵 Offline';syncStatus.textContent='📵 Internet نہیں ہے۔ Local data محفوظ ہے؛ Internet آنے پر دوبارہ Sync کریں۔';return;}
+ if(!c.u||!c.k){cloud.textContent='Not connected';syncStatus.textContent='⚠️ پہلے Supabase Settings محفوظ کریں۔';return;}
+ if(!sess||!sess.access_token){cloud.textContent='Not logged in';syncStatus.textContent='⚠️ پہلے Cloud Login کریں۔';return;}
+ try{
+  const headers=cloudHeaders(sess.access_token); const get=await fetch(c.u+'/rest/v1/'+AZEEM_SYNC_TABLE+'?select=id,payload,updated_at&user_id=eq.'+encodeURIComponent(sess.user.id),{headers});
+  if(get.status===401){cloudSignOut();throw new Error('Cloud session ختم ہوگیا، دوبارہ Login کریں۔');}
+  const rows=await get.json(); if(!get.ok)throw new Error(rows.message||'Cloud table read failed');
+  const remote=rows[0]?.payload||{}; const merged=mergeStorage(localSnapshot(),remote); Object.entries(merged).forEach(([k,v])=>localStorage.setItem(k,v));
+  const body={user_id:sess.user.id,payload:merged,updated_at:new Date().toISOString()};
+  const put=await fetch(c.u+'/rest/v1/'+AZEEM_SYNC_TABLE,{method:'POST',headers:{...headers,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
+  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error(e.message||'Cloud table write failed');}
+  cloud.textContent='✓ Synced';lastSync.textContent=new Date().toLocaleString();syncStatus.textContent='✓ Mobile + Laptop Cloud Sync مکمل ہوگیا۔ Local data بھی محفوظ ہے.';
+  if(typeof searchRecords==='function')searchRecords();
+ }catch(e){cloud.textContent='⚠️ Sync Error';syncStatus.textContent='⚠️ '+e.message;}
+}
+window.addEventListener('online',()=>{if(session())syncNow();});
+window.addEventListener('offline',()=>{cloud.textContent='📵 Offline';syncStatus.textContent='📵 Offline mode — Local data محفوظ ہے۔'});
+loadCloudSettings();
+
+
+let invoiceLines=[];
+let invoiceMembers=[];
+let editingInvoiceId=null;
+
+function currentPerson(){return (document.getElementById('invCustomer').value||'').trim();}
+function currentOrder(){return (document.getElementById('invNo').value||'').trim();}
+
+function addInvoiceMember(){
+  const person=currentPerson(), order=currentOrder();
+  if(person || order){
+    invoiceMembers.push({person,order});
+  }else{
+    invoiceMembers.push({person:'',order:''});
+  }
+  renderInvoiceMembers();
+}
+function renderInvoiceMembers(){
+  const el=document.getElementById('invoiceMembers');
+  if(!el)return;
+  if(!invoiceMembers.length){
+    el.innerHTML='<div class="status">ابھی کوئی Family Member / Order شامل نہیں۔</div>';
+    return;
+  }
+  el.innerHTML=invoiceMembers.map((m,i)=>`
+    <div class="result">
+      <b>${m.person||'—'}</b> — Order: ${m.order||'—'}
+      <button class="secondary" onclick="removeInvoiceMember(${i})">حذف</button>
+    </div>`).join('');
+}
+function removeInvoiceMember(i){invoiceMembers.splice(i,1);renderInvoiceMembers();}
+
+function populateInvoiceItems(){
+  const box=document.getElementById('invoiceItemButtons');
+  if(!box || box.children.length) return;
+  N.forEach((n,i)=>{
+    let b=document.createElement('button');
+    b.type='button'; b.className='item'; b.textContent=(i+1)+'. '+n;
+    b.onclick=()=>{
+      document.getElementById('invItem').value=n;
+      box.querySelectorAll('.item').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    };
+    box.appendChild(b);
+  });
+  let ob=document.createElement('button');
+  ob.type='button'; ob.className='item'; ob.textContent='➕ Other / اختیاری Item';
+  ob.onclick=()=>{
+    document.getElementById('invItem').value='__OTHER__';
+    box.querySelectorAll('.item').forEach(x=>x.classList.remove('active'));
+    ob.classList.add('active');
+    document.getElementById('otherItemWrap').style.display='block';
+    document.getElementById('invOtherItem').focus();
+  };
+  box.appendChild(ob);
+  if(N.length)document.getElementById('invItem').value=N[0];
+}
+
+function actualInvoiceItem(){
+  if(invItem.value==='__OTHER__') return (document.getElementById('invOtherItem')?.value||'').trim();
+  return invItem.value;
+}
+
+function newInvoice(){
+  invoiceLines=[]; invoiceMembers=[]; editingInvoiceId=null;
+  invNo.value=''; invCustomer.value=''; invFamily.value=''; invMobile.value='';
+  invInvoiceNo.value=''; invQty.value=1; invRate.value=0; invDiscount.value=0; invAdvance.value=0; invItem.value=N[0]||''; const ow=document.getElementById('otherItemWrap'); if(ow)ow.style.display='none'; const oi=document.getElementById('invOtherItem'); if(oi)oi.value='';
+  renderInvoiceMembers(); renderInvoiceLines();
+  invoiceStatus.textContent='نیا Invoice تیار ہے۔';
+}
+
+function loadLastCustomerToInvoice(){
+  let id=localStorage.getItem('AZEEM sewmens:lastRecordId');
+  if(!id){invoiceStatus.textContent='کوئی Customer Record نہیں ملا۔';return}
+  let r=JSON.parse(localStorage.getItem('AZEEM sewmens:'+id));
+  invCustomer.value=r.customer.name||'';
+  invMobile.value=r.customer.number||'';
+  if(!invNo.value)invNo.value=r.customer.serial||r.customer.register||'';
+  if(!invFamily.value)invFamily.value=r.customer.name||'';
+  invoiceStatus.textContent='✓ Last Customer لایا گیا۔ '+((r.items||[]).length)+' Items دستیاب ہیں۔';
+}
+
+function addCustomerOrderItemsToInvoice(){
+  let id=localStorage.getItem('AZEEM sewmens:lastRecordId');
+  if(!id){invoiceStatus.textContent='کوئی Customer Record نہیں ملا۔';return}
+  let r=JSON.parse(localStorage.getItem('AZEEM sewmens:'+id));
+  invCustomer.value=r.customer.name||'';
+  invMobile.value=r.customer.number||'';
+  if(!invNo.value)invNo.value=r.customer.serial||r.customer.register||'';
+  if(!invFamily.value)invFamily.value=r.customer.name||'';
+  let items=r.items||[];
+  if(!items.length){invoiceStatus.textContent='اس Customer کے Order میں کوئی Item محفوظ نہیں۔';return}
+  items.forEach(x=>invoiceLines.push({person:r.customer.name||'',order:invNo.value,item:x.item,qty:1,rate:0,disc:0}));
+  if(!invoiceMembers.some(m=>m.person===r.customer.name && m.order===invNo.value))
+    invoiceMembers.push({person:r.customer.name||'',order:invNo.value});
+  renderInvoiceMembers(); renderInvoiceLines();
+  invoiceStatus.textContent='✓ '+items.length+' Order Items Invoice میں شامل ہوگئے۔';
+}
+
+function addInvoiceItem(){
+  let item=actualInvoiceItem();
+  if(!item){invoiceStatus.textContent='پہلے Item منتخب کریں یا اختیاری Item کا نام لکھیں۔';return}
+  let qty=Math.max(1,Number(invQty.value)||1), rate=Math.max(0,Number(invRate.value)||0), disc=Math.max(0,Number(invDiscount.value)||0);
+  let person=currentPerson(), order=currentOrder();
+  if(!person){invoiceStatus.textContent='Person Name درج کریں۔';return}
+  if(!order){invoiceStatus.textContent='Order Number درج کریں۔';return}
+  invoiceLines.push({person,order,item,qty,rate,disc});
+  if(!invoiceMembers.some(m=>m.person===person && m.order===order))
+    invoiceMembers.push({person,order});
+  renderInvoiceMembers(); renderInvoiceLines();
+  invoiceStatus.textContent='✓ '+item+' Invoice میں شامل ہوگیا۔';
+}
+
+function lineAmount(x){return x.qty*x.rate*(1-x.disc/100)}
+
+function renderInvoiceLines(){
+  let el=document.getElementById('invoiceLines');
+  if(!invoiceLines.length){
+    el.innerHTML='<div class="status">ابھی کوئی Item شامل نہیں۔</div>';
+    calcInvoice(); return;
+  }
+  el.innerHTML=invoiceLines.map((x,i)=>`<div class="result">
+    <b>${x.person||'—'}</b> | Order: <b>${x.order||'—'}</b> | ${x.item}
+    — Qty: ${x.qty} — Rate: ${x.rate} — Discount: ${x.disc}% — Total: ${lineAmount(x).toFixed(2)}
+    <button class="secondary" onclick="editInvoiceItem(${i})">✏️ Edit</button>
+    <button class="secondary" onclick="removeInvoiceItem(${i})">🗑️ حذف</button>
+  </div>`).join('');
+  calcInvoice();
+}
+
+function editInvoiceItem(i){
+  const x=invoiceLines[i];
+  invCustomer.value=x.person||'';
+  invNo.value=x.order||'';
+  invQty.value=x.qty; invRate.value=x.rate; invDiscount.value=x.disc;
+  const known=N.includes(x.item);
+  invItem.value=known?x.item:'__OTHER__';
+  const ow=document.getElementById('otherItemWrap');
+  if(ow) ow.style.display=known?'none':'block';
+  const oi=document.getElementById('invOtherItem');
+  if(oi) oi.value=known?'':x.item;
+  document.getElementById('invoiceItemButtons').querySelectorAll('.item').forEach(b=>{
+    b.classList.toggle('active', known ? b.textContent.endsWith(x.item) : b.textContent.includes('Other'));
+  });
+  invoiceLines.splice(i,1);
+  renderInvoiceLines();
+  invoiceStatus.textContent='✏️ Item Edit کے لیے اوپر لایا گیا ہے۔ تبدیلی کے بعد دوبارہ Invoice میں شامل کریں۔';
+}
+
+function removeInvoiceItem(i){invoiceLines.splice(i,1);renderInvoiceLines();}
+
+function calcInvoice(){
+  let total=invoiceLines.reduce((a,x)=>a+lineAmount(x),0);
+  invTotal.value=total.toFixed(2);
+  let adv=Math.max(0,Number(invAdvance.value)||0);
+  invBalance.value=Math.max(0,total-adv).toFixed(2);
+}
+
+function invoiceObject(){
+  calcInvoice();
+  return {
+    id:editingInvoiceId||invInvoiceNo.value.trim()||invNo.value.trim()||String(Date.now()),
+    family:invFamily.value.trim(),
+    mobile:invMobile.value.trim(),
+    customer:invCustomer.value.trim(),
+    order:invNo.value.trim(),
+    invoiceNumber:invInvoiceNo.value.trim(),
+    members:invoiceMembers,
+    items:invoiceLines,
+    total:Number(invTotal.value||0),
+    advance:Number(invAdvance.value||0),
+    balance:Number(invBalance.value||0),
+    savedAt:new Date().toISOString()
+  };
+}
+
+function saveInvoice(){
+  let inv=invoiceObject();
+  if(!inv.customer && !inv.items.length){invoiceStatus.textContent='Person Name یا Item درج کریں۔';return}
+  if(!inv.items.length){invoiceStatus.textContent='کم از کم ایک Item شامل کریں۔';return}
+  localStorage.setItem('AZEEM_INVOICE:'+inv.id,JSON.stringify(inv));
+  localStorage.setItem('AZEEM_LAST_INVOICE',inv.id);
+  editingInvoiceId=inv.id;
+  invoiceStatus.textContent='✓ Invoice محفوظ/Update ہوگیا۔';
+  showInvoiceHistory();
+}
+
+function invoiceRecords(){
+  let a=[];
+  for(let i=0;i<localStorage.length;i++){
+    let k=localStorage.key(i);
+    if(k&&k.startsWith('AZEEM_INVOICE:')){
+      try{a.push(JSON.parse(localStorage.getItem(k)))}catch(e){}
+    }
+  }
+  return a.sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
+}
+
+function showInvoiceHistory(query=''){
+  let el=document.getElementById('invoiceHistory'); if(!el)return;
+  let q=String(query||'').trim().toLowerCase();
+  let a=invoiceRecords().filter(x=>{
+    if(!q)return true;
+    const items=(x.items||[]).map(i=>i.item||'').join(' ');
+    const hay=[x.id,x.invoiceNumber,x.order,x.family,x.customer,x.personName,x.mobile,items].map(v=>String(v||'').toLowerCase()).join(' ');
+    return hay.includes(q);
+  });
+  el.innerHTML=a.length?a.map(x=>`
+    <div class="result">
+      <b>${x.family||'Single Person'}</b><br>
+      Person: ${x.customer||'—'} | 📱 ${x.mobile||'—'} | Order: ${x.order||'—'}<br>
+      Total: ${Number(x.total||0).toFixed(2)} | Advance: ${Number(x.advance||0).toFixed(2)} | Balance: ${Number(x.balance||0).toFixed(2)}
+      <div class="actions" style="margin-top:7px">
+        <button class="secondary" onclick="openInvoice('${String(x.id).replace(/'/g,"\\'")}')">📂 Open / ✏️ Edit</button>
+        <button class="secondary" onclick="deleteInvoice('${String(x.id).replace(/'/g,"\\'")}');event.stopPropagation()">🗑️ Delete</button>
+      </div>
+    </div>`).join(''):'کوئی محفوظ Invoice نہیں۔';
+}
+
+function deleteInvoice(id){
+  const x=localStorage.getItem('AZEEM_INVOICE:'+id);
+  if(!x)return;
+  let inv; try{inv=JSON.parse(x)}catch(e){inv=null}
+  const label=inv ? (inv.invoiceNumber||inv.order||id) : id;
+  if(!confirm('کیا Invoice نمبر '+label+' کو مستقل طور پر حذف کرنا ہے؟')) return;
+  localStorage.removeItem('AZEEM_INVOICE:'+id);
+  if(localStorage.getItem('AZEEM_LAST_INVOICE')===id) localStorage.removeItem('AZEEM_LAST_INVOICE');
+  if(editingInvoiceId===id){editingInvoiceId=null; if(typeof newInvoice==='function') newInvoice();}
+  showInvoiceHistory();
+  invoiceStatus.textContent='✓ Invoice حذف ہوگیا۔';
+}
+
+function openInvoice(id){
+  let x=JSON.parse(localStorage.getItem('AZEEM_INVOICE:'+id));
+  editingInvoiceId=x.id;
+  invInvoiceNo.value=x.invoiceNumber||'';
+  invFamily.value=x.family||'';
+  invMobile.value=x.mobile||'';
+  invCustomer.value=x.customer||'';
+  invNo.value=x.order||'';
+  invoiceMembers=x.members||[];
+  invoiceLines=x.items||[];
+  invAdvance.value=x.advance||0;
+  renderInvoiceMembers(); renderInvoiceLines();
+  invoiceStatus.textContent='✓ Invoice دوبارہ کھل گیا۔ اب Edit کرکے Save Changes کر سکتے ہیں۔';
+}
+
+function reopenLastInvoice(){
+  let id=localStorage.getItem('AZEEM_LAST_INVOICE');
+  if(id)openInvoice(id); else invoiceStatus.textContent='کوئی محفوظ Invoice نہیں۔';
+}
+
+function invoiceText(){
+  let x=invoiceObject();
+  const brand=localStorage.getItem('AZEEM_BRAND_NAME')||'';
+  let t=`${brand?brand+'\n':''}Family: ${x.family||'Single Person'}\nPerson: ${x.customer}\nMobile: ${x.mobile}\nOrder: ${x.order}\nInvoice: ${x.id}\n\n`;
+  x.items.forEach((i,n)=>t+=`${n+1}. ${i.person} | Order ${i.order} | ${i.item} | Qty ${i.qty} | Rate ${i.rate} | Disc ${i.disc}% | Total ${lineAmount(i).toFixed(2)}\n`);
+  t+=`\nTotal: ${x.total.toFixed(2)}\nAdvance: ${x.advance.toFixed(2)}\nBalance: ${x.balance.toFixed(2)}`;
+  return t;
+}
+
+function shareInvoiceWhatsApp(){
+  let text=encodeURIComponent(invoiceText());
+  window.open('https://wa.me/?text='+text,'_blank');
+}
+
+function printInvoice(){
+  let x=invoiceObject();
+  let rows=x.items.map(i=>`<tr><td>${i.person}</td><td>${i.order}</td><td>${i.item}</td><td>${i.qty}</td><td>${i.rate}</td><td>${i.disc}%</td><td>${lineAmount(i).toFixed(2)}</td></tr>`).join('');
+  let w=window.open('','_blank');
+  if(!w){invoiceStatus.textContent='Print Preview کھولنے کی اجازت browser نے نہیں دی۔';return}
+  w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><title>Invoice ${x.id}</title>
+  <style>body{font-family:Arial;padding:30px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:8px;text-align:center}.box{margin-top:20px}</style></head>
+  <body><h1>${escapeHtml(localStorage.getItem('AZEEM_BRAND_NAME')||'')}</h1><h2>Invoice ${x.id}</h2>
+  <p>Family: ${x.family||'Single Person'}<br>Person: ${x.customer}<br>Mobile: ${x.mobile}<br>Order: ${x.order}</p>
+  <table><tr><th>نام</th><th>Order</th><th>Item</th><th>Qty</th><th>Rate</th><th>Discount</th><th>Total</th></tr>${rows}</table>
+  <div class="box"><b>Total: ${x.total.toFixed(2)}</b><br>Advance: ${x.advance.toFixed(2)}<br>Balance: ${x.balance.toFixed(2)}</div>
+  <script>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+populateInvoiceItems();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
