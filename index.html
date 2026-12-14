@@ -1,224 +1,125 @@
-<!doctype html>
-<html lang="ur" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title id="pageTitle">FAIZAN sewmens — Tailoring & Khata App</title>
-<meta id="themeColorMeta" name="theme-color" content="#1e293b">
-<link id="manifestLink" rel="manifest">
-<link id="appleTouchIcon" rel="apple-touch-icon">
+<!doctype html><html lang="ur" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title id="appDocTitle">AZEEM sewmens</title><meta name="application-name" id="metaAppName" content="AZEEM sewmens"><meta name="apple-mobile-web-app-title" id="metaAppleTitle" content="AZEEM sewmens"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" id="metaThemeColor" content="#17212b"><link rel="icon" id="appFaviconLink" href=""><link rel="apple-touch-icon" id="appAppleIconLink" href=""><link rel="manifest" id="appManifestLink" href="">
 <style>
-:root{
-  --bg:#f3f5f7;
-  --card:#ffffff;
-  --ink:#17212b;
-  --muted:#5b6775;
-  --line:#d8dee3;
-  --brand:#1e293b;
-  --accent:#d4af37;
-  --ok:#15803d;
-  --bad:#b91c1c;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  line-height:1.5;
-}
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:var(--brand);
-  color:#fff;
-  padding:10px 14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  box-shadow:0 2px 8px rgba(0,0,0,.12);
-}
-.brand-wrap{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-logo{
-  width:42px;
-  height:42px;
-  border-radius:10px;
-  object-fit:cover;
-  border:2px solid var(--accent);
-  background:#0f172a;
-  flex-shrink:0;
-}
-.brand-title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-sub{font-size:11px;opacity:.85}
-.pill{
-  background:rgba(255,255,255,.14);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.22);
-  padding:5px 10px;
-  border-radius:999px;
-  font-size:12px;
-  white-space:nowrap;
-}
-main{max-width:980px;margin:14px auto;padding:0 12px 40px}
-.nav-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-bottom:14px;
-}
-@media(min-width:680px){
-  .nav-grid{grid-template-columns:repeat(6,1fr)}
-}
-.nav-btn{
-  background:var(--card);
-  color:var(--ink);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px 8px;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  transition:.15s;
-}
-.nav-btn.active{
-  background:var(--brand);
-  color:#fff;
-  border-color:var(--brand);
-}
-.screen{display:none}
-.screen.active{display:block}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:14px;
-  margin-bottom:12px;
-  box-shadow:0 1px 3px rgba(0,0,0,.04);
-}
-h2{margin:0 0 12px;font-size:18px}
-h3{margin:0 0 8px;font-size:15px}
-.grid-2{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.grid-2{grid-template-columns:1fr 1fr}}
-.grid-3{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)}}
-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
-input,select,textarea{
-  width:100%;
-  padding:9px 11px;
-  border:1px solid #cbd5e1;
-  border-radius:10px;
-  font-size:14px;
-  font-family:inherit;
-  background:#fff;
-  color:var(--ink);
-}
-textarea{min-height:76px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button.btn{
-  border:none;
-  border-radius:10px;
-  padding:9px 14px;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-ok{background:var(--ok);color:#fff}
-.btn-bad{background:var(--bad);color:#fff}
-.btn-soft{background:#e2e8f0;color:var(--ink)}
-.msg-ok{
-  margin-top:10px;
-  padding:10px 12px;
-  border-radius:10px;
-  background:#dcfce7;
-  color:#14532d;
-  font-weight:700;
-  font-size:13px;
-  border:1px solid #86efac;
-}
-.msg-err{
-  margin-top:10px;
-  padding:10px 12px;
-  border-radius:10px;
-  background:#fee2e2;
-  color:#7f1d1d;
-  font-weight:700;
-  font-size:13px;
-  border:1px solid #fca5a5;
-}
-.stat-box{
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-  background:#f8fafc;
-}
-.stat-val{font-size:20px;font-weight:800;margin-top:4px}
-.record-item{
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:11px;
-  margin-bottom:8px;
-  background:#fff;
-}
-.record-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{
-  display:inline-block;
-  padding:2px 8px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:700;
-  background:#e2e8f0;
-  color:#1e293b;
-}
-.muted{color:var(--muted);font-size:12px}
-.logo-preview{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
-</style>
-</head>
-<body>
+body{margin:0;background:#f3f5f7;color:#17212b;font-family:Arial,sans-serif}header{background:#17212b;color:#fff;padding:10px 14px;font-size:21px;font-weight:bold;display:flex;align-items:center;gap:8px}#brandLogoWrap{width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 56px;border-radius:10px;overflow:hidden;background:transparent}#brandLogoWrap img{width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important;object-fit:contain!important;margin:0!important;padding:2px!important;border-radius:8px!important;background:#fff!important;box-sizing:border-box}
+main{max-width:980px;margin:15px auto;padding:0 13px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:13px;box-shadow:0 2px 9px #0001}
+h2{margin:0 0 13px;font-size:19px}h3{font-size:16px;margin:16px 0 8px}input,textarea,button,select{font:inherit}input,textarea,select{box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #ccd4da;border-radius:9px}
+textarea{min-height:80px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.grid>div{min-width:0}.grid label{display:block;min-height:1.35em;margin-bottom:5px}.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.item{padding:11px;border:1px solid #ccd4da;background:#fafbfc;border-radius:9px;font-weight:bold}.item.active{background:#17212b;color:#fff}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.check{border:1px solid #d6dce1;border-radius:9px;padding:8px}.check input{width:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:11px 16px;cursor:pointer}.primary{background:#16794a;color:#fff}.secondary{background:#e8edf1}
+.screen{display:none}.screen.active{display:block}.nav{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin-bottom:13px}.nav button{font-weight:bold}.nav .on{background:#17212b;color:#fff}
+.result{border:1px solid #d8dee3;border-radius:9px;padding:10px;margin:7px 0;cursor:pointer}.badge{display:inline-block;background:#e9eef2;border-radius:99px;padding:4px 8px;margin:2px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.thumb{position:relative;height:110px;border:1px dashed #bbc5cc;border-radius:8px;overflow:hidden;background:#f8fafc}.thumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;-webkit-touch-callout:none;user-select:none}.thumb .thumb-del{display:none;position:absolute;bottom:4px;left:4px;padding:4px 9px;font-size:12px;border-radius:6px;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.35)}.thumb.show-del .thumb-del{display:inline-block}.status{margin-top:9px;padding:10px;background:#eef5f0;border-radius:9px;font-weight:bold}
+@media(max-width:650px){.nav{grid-template-columns:repeat(3,1fr)}.grid,.items,.checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.size-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.size-tools button{min-width:145px}.size-row{background:#f7faf9;border:1px solid #dfe9e5;border-radius:12px;padding:12px;margin:8px 0}.size-row .meta{line-height:1.7}.size-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.size-actions button{font-size:14px;padding:9px 12px}.size-list-card{margin-top:12px}.muted{color:#667085}.danger{background:#b42318!important;color:#fff!important}.print-only{display:none}.print-sheet{display:none}.print-sheet .top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.print-sheet .lines{height:130px;border:1px solid #222;margin-top:8px}.print-sheet .footer{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.size-detail{margin-top:10px}.size-detail table{width:100%;border-collapse:collapse}.size-detail th,.size-detail td{border:1px solid #bbb;padding:6px;text-align:right}@media print{body>*{display:none!important}.print-sheet{display:block!important;padding:20px;font-family:Arial,sans-serif;direction:rtl}.print-sheet h1,.print-sheet h2{text-align:center}.print-sheet table{width:100%;border-collapse:collapse;margin:10px 0}.print-sheet th,.print-sheet td{border:1px solid #333;padding:6px;text-align:right}.print-sheet .head{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:8px}.print-sheet .item{margin-top:18px}.blank-master-form{min-height:250mm;box-sizing:border-box;page-break-after:always;padding:8px}.blank-master-form:last-child{page-break-after:auto}.blank-form-head{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:8px;font-size:18px}.blank-customer{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0;font-size:14px}.blank-master-form h2{text-align:center;margin:8px 0}.blank-master-form table{width:100%;border-collapse:collapse}.blank-master-form th,.blank-master-form td{border:1px solid #333;padding:7px;text-align:right;height:25px}.blank-options{margin-top:14px;border:1px solid #333;padding:9px}.blank-opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px}.blank-opt{border-bottom:1px dotted #aaa;padding:4px}.blank-notes{margin-top:14px}.blank-notes>div{height:55px;border:1px solid #333;margin-top:6px}.blank-sign{display:flex;justify-content:space-between;margin-top:18px}.blank-master-form{page-break-after:always}.blank-master-form:last-child{page-break-after:auto}}
+.order-price-line{border:1px solid #d8dee3;border-radius:10px;padding:10px;margin:8px 0;background:#fbfcfd}
+.order-price-line .grid{align-items:end}.order-price-total{font-weight:bold;padding:10px;background:#eef5f0;border-radius:8px;margin-top:8px}
+.option-detail-link{cursor:pointer;display:inline-block;margin-right:6px;padding:5px 8px;border-radius:7px;background:#f3f4f6;border:1px solid #d1d5db}
+#optionDetailModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:center;justify-content:center;padding:16px}
+#optionDetailModal .modal-card{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#optionDetailText{width:100%;min-height:180px;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:9px}
+.size-row,.result{position:relative;-webkit-tap-highlight-color:transparent}
+.record-menu{position:absolute;top:8px;left:8px;display:block;margin:0;z-index:1000}
+.record-menu summary{display:none!important}
+.record-menu summary::-webkit-details-marker{display:none}
+.record-menu .record-menu-panel{display:none;position:absolute;top:0;left:0;z-index:1001;min-width:150px;padding:7px;background:#fff;border:1px solid #d8dee3;border-radius:10px;box-shadow:0 5px 18px #0003;flex-direction:column;gap:6px}
+.record-menu[open] .record-menu-panel{display:flex}
+.record-menu .record-menu-panel button{width:100%;text-align:right;white-space:nowrap;padding:9px 11px}
+.record-menu[open]{pointer-events:auto}
+.customer-photo-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:10px 0}
+.customer-photo-strip img{width:100%;height:115px;object-fit:cover;border-radius:9px;border:1px solid #d5dce2;cursor:zoom-in;background:#f5f5f5}
+#customerImageViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100000;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:14px}
+#customerImageViewer img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px;background:#111;-webkit-touch-callout:none;user-select:none}
+#customerImageViewer .viewer-bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#customerImageViewer button{background:#fff;color:#111;font-size:16px;font-weight:bold}
+.craftsman-summary-card{border:1px solid #d8dee3;border-radius:12px;padding:12px;margin:10px 0;background:#fbfcfd}
+.craftsman-table{width:100%;border-collapse:collapse;margin-top:8px}
+.craftsman-table th,.craftsman-table td{border:1px solid #d5dce2;padding:7px;text-align:right}
+.craftsman-table th{background:#eef3f7}
+.pl-badge-profit{background:#dcfce7;color:#166534;font-weight:bold}
+.pl-badge-loss{background:#fee2e2;color:#991b1b;font-weight:bold}
+.pl-badge-even{background:#fef3c7;color:#92400e;font-weight:bold}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lk-full{grid-column:1/-1}
+.lk-title{font-size:19px;font-weight:bold;margin-bottom:10px}
+.lk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px}
+.lk-stat{background:#f8fafb;border:1px solid #d9dee5;border-radius:10px;padding:12px}
+.lk-stat b{display:block;font-size:20px;margin-top:5px}
+.lk-worker,.lk-entry,.lk-item{border:1px solid #d9dee5;border-radius:11px;padding:11px;margin:8px 0;background:#fff}
+.lk-worker{cursor:pointer}
+.lk-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lk-item-grid{display:grid;grid-template-columns:2fr 0.8fr 1fr auto;gap:8px;align-items:center}
+.lk-work-item .lk-item-grid{grid-template-columns:2fr .65fr 1.05fr 1fr auto}
+@media(max-width:650px){.lk-item-grid{grid-template-columns:1fr 1fr}.lk-item-grid .lk-name{grid-column:1/-1}.lk-work-item .lk-item-grid{grid-template-columns:1fr 1fr}.lk-work-item .lk-name-wrap{grid-column:1/-1}}
+.lk-empty{padding:18px;text-align:center;color:#667085}
+.lk-danger-note{background:#fff3f2;border:1px solid #f5c2c0;padding:10px;border-radius:9px;margin-bottom:10px}
+.record-actions-bar{display:none;flex-wrap:wrap;gap:7px;margin-top:9px;padding-top:8px;border-top:1px dashed #cbd5e1}
+.size-row.is-pressed .record-actions-bar,
+.result.is-pressed .record-actions-bar,
+.lk-entry.is-pressed .record-actions-bar,
+.lk-worker.is-pressed .record-actions-bar,
+.lk-rate-card.is-pressed .record-actions-bar,
+.pl-tx-row.is-pressed .record-actions-bar{display:flex}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head><body>
+<header id="appHeader"><span id="brandLogoWrap"></span><span id="brandNameDisplay">AZEEM sewmens</span> 🔒</header><main>
+<div class="nav">
+<button id="n1" class="on" onclick="show('home')">🏠 Home</button>
+<button id="n2" onclick="show('customer')">＋ نیا کسٹمر</button>
+<button id="nHub" onclick="openBookingInvoiceHub()">📋 بکنگ ریکارڈ</button>
+<button id="n3" onclick="show('searchScreen')">🔍 تلاش / ریکارڈ</button>
+<button id="n4" onclick="show('invoiceScreen')">🧾 انوائس</button>
+<button id="n5" onclick="show('backupScreen')">💾 Backup</button>
+<button id="n6" onclick="show('settingsScreen')">⚙️ Settings</button>
+<button id="n8" onclick="show('laborKhataScreen')">🧵 لیبر کھاتا</button>
+<button id="n9" onclick="show('profitLossScreen')">📊 منافع / گھاٹا</button>
+<button id="n7" onclick="show('craftsmanScreen')">👨‍🔧 کاریگر</button>
+<button id="n10" onclick="show('udharScreen')">📒 ادھار کھاتہ</button>
+</div>
 
-<header>
-  <div class="brand-wrap">
-    <img id="headerLogo" class="brand-logo" alt="Logo">
-    <div>
-      <div id="headerName" class="brand-title">FAIZAN sewmens</div>
-      <div class="brand-sub" id="todayLabel"></div>
+<section id="home" class="screen active">
+<div class="card"><h2>AZEEM sewmens — لائیو ڈیش بورڈ</h2>
+<div class="actions">
+  <button class="primary" onclick="startNewCustomerForm()">＋ نیا کسٹمر / آرڈر</button>
+  <button class="primary" style="background:#0f52ba" onclick="openBookingInvoiceHub()">📋 بکنگ ریکارڈ + کسٹمر سرچ</button>
+  <button class="secondary" onclick="show('searchScreen')">🔍 کسٹمر / سائز / آرڈر تلاش کریں</button>
+  <button class="secondary" onclick="show('craftsmanScreen')">👨‍🔧 کاریگر حساب</button>
+  <button class="secondary" onclick="show('laborKhataScreen')">🧵 لیبر کھاتا</button>
+  <button class="secondary" onclick="show('profitLossScreen')">📊 آمدنی و اخراجات (منافع/گھاٹا)</button>
+  <button class="secondary" style="background:#fef3c7;color:#92400e;font-weight:bold" onclick="show('udharScreen')">📒 دو طرفہ ادھار کھاتہ (کسٹمر + سپلائر)</button>
+</div></div>
+<div class="card"><h2>📊 لائیو آرڈر اسٹیٹس (5 مراحل)</h2><div id="homeLiveStats"></div></div>
+<div class="card"><h2>⏰ آرڈر واپسی یاد دہانی (Delivery Reminders)</h2><div id="homeDeliveryReminders"></div></div>
+</section>
+
+<section id="bookingHubScreen" class="screen">
+<section class="card" id="bookingInvoiceHubCard">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px"><h2 style="margin:0">🧾 بکنگ کے وقت انوائس میں شامل کریں + کسٹمر سرچ (تمام آپشنز)</h2><button type="button" class="secondary" onclick="show('home')">← ڈیش بورڈ پر واپس</button></div>
+  <p class="muted">یہاں سے آئٹم، کسٹمر نام، آرڈر نمبر، موبائل نمبر، اصل ریٹ، طے شدہ ریٹ اور ایڈوانس ایک ساتھ درج کریں، کسی بھی پرانے کسٹمر کو سرچ کر کے منتخب کریں، یا براہِ راست انوائس میں شامل کریں۔</p>
+  <div class="grid">
+    <div style="grid-column:1/-1">
+      <label>آئٹم منتخب کریں یا اختیاری آئٹم لکھیں</label>
+      <div id="hubItemOptionButtons" class="items" style="margin-bottom:8px">
+        <button type="button" class="item" onclick="selectHubItemOption('کوٹ پینٹ',this)">کوٹ پینٹ</button>
+        <button type="button" class="item" onclick="selectHubItemOption('ویسکوٹ',this)">ویسکوٹ</button>
+        <button type="button" class="item" onclick="selectHubItemOption('تھری پیس ویسکوٹ',this)">تھری پیس ویسکوٹ</button>
+        <button type="button" class="item" onclick="selectHubItemOption('شلوار قمیض',this)">شلوار قمیض</button>
+        <button type="button" class="item" onclick="selectHubItemOption('شرٹ',this)">شرٹ</button>
+        <button type="button" class="item" onclick="selectHubItemOption('شیروانی',this)">شیروانی</button>
+        <button type="button" class="item" onclick="selectHubItemOption('__CUSTOM__',this)">➕ اختیاری آئٹم</button>
+      </div>
+      <input id="hubItem" list="hubItemSuggestions" placeholder="منتخب آئٹم یا اپنا اختیاری آئٹم لکھیں..." oninput="syncHubToCustomerForm()">
     </div>
+    <div><label>کسٹمر کا نام</label><input id="hubCustomerName" placeholder="کسٹمر کا نام لکھیں" oninput="syncHubToCustomerForm();runHubCustomerSearch()"></div>
+    <div><label>آرڈر نمبر</label><input id="hubOrderNo" placeholder="مثلاً 0001 یا 105" oninput="syncHubToCustomerForm();runHubCustomerSearch()"></div>
+    <div><label>موبائل نمبر</label><input id="hubMobile" placeholder="03XXXXXXXXX" inputmode="tel" oninput="syncHubToCustomerForm();runHubCustomerSearch()"></div>
+    <div><label>تعداد (Qty)</label><input id="hubQty" type="number" min="1" step="1" value="1"></div>
+    <div><label>اصل ریٹ (روپے)</label><input id="hubOrigRate" type="number" min="0" step="0.01" value="0" placeholder="مثلاً 2000" oninput="onHubOrigRateInput()"></div>
+    <div><label>طے شدہ ریٹ (روپے)</label><input id="hubAgreedRate" type="number" min="0" step="0.01" value="0" placeholder="مثلاً 1800"></div>
+    <div><label>💵 ایڈوانس (روپے)</label><input id="hubAdvance" type="number" min="0" step="0.01" value="0" placeholder="مثلاً 1000" oninput="syncHubToCustomerForm()"></div>
   </div>
-  <span class="pill" id="countPill">0 ریکارڈ</span>
-</header>
-
-<main>
-  <div class="nav-grid">
-    <button class="nav-btn active" data-tab="home">+ نیا کسٹمر</button>
-    <button class="nav-btn" data-tab="search">تلاش / ریکارڈ</button>
-    <button class="nav-btn" data-tab="invoice">انوائس</button>
-    <button class="nav-btn" data-tab="karigar">کاریگر کھاتہ</button>
-    <button class="nav-btn" data-tab="pnl">منافع / گھاٹا</button>
-    <button class="nav-btn" data-tab="settings">Settings</button>
-  </div>
-
-  <!-- 1. نیا کسٹمر -->
-  <section id="screen-home" class="screen active">
-    <div class="card">
-      <h2>نیا کسٹمر / آرڈر اندراج</h2>
-      <div class="grid-2">
-        <div>
-          <label>کسٹمر کا نام *</label>
-          <input id="custName" placeholder="مثال: علی احمد">
-        </div>
-        <div>
-          <label>فون / واٹس ایپ نمبر (صرف ریکارڈ کے لیے)</label>
-          <input id="custPhone" placeholder="0300-0000000">
-        </div>
-        <div>
-          <label>لباس کی قسم</label>
-          <select id="garmentType">
-            <option value="کوٹ پینٹ">کوٹ پینٹ</option>
-            <option value="ویسکوٹ">ویسکوٹ</option>
-            <option value="شیروانی">شیروانی</option>
-            <option value="شلوار قمیض">شلوار قمیض</option>
-            <option value="پینٹ شرٹ">پینٹ شرٹ</option>
-            <option value="دیگر">
-              
+  <datalist id="hubItemSuggestions">
+    <option value="کوٹ پینٹ"></option><option value="ویسکوٹ"></option><option value="تھری پیس ویسکوٹ"></option>
+    <option value="شلوار قمیض"></option><option value="شرٹ"></option><option value="شیروانی"></option>
